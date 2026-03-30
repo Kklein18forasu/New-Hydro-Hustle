@@ -1,0 +1,224 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f7f7f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border: 3px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+h1 {
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #555;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  flex: 1;
+  min-width: 110px;
+  background: #efefef;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.water-wrapper {
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.water-label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.water-bar-bg {
+  width: 100%;
+  height: 20px;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.water-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: #2e9df7;
+  transition: width 0.2s ease;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+button:hover {
+  transform: scale(1.02);
+}
+
+#startBtn {
+  background: #ffc907;
+  color: #222;
+}
+
+#resetBtn {
+  background: #333;
+  color: white;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  background: #f2f2f2;
+  border: 2px solid #ddd;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.goal {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e7e7e7;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #444;
+}
+
+.item {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.good {
+  background: #ffc907;
+}
+
+.bad {
+  background: #999;
+}
+
+.message-area {
+  background: #efefef;
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 54px;
+  font-weight: bold;
+  color: #333;
+}
+
+.brand-note {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+@media (max-width: 480px) {
+  .game-area {
+    height: 360px;
+  }
+
+  .item {
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+  }
+}
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  animation: fall 2.2s linear forwards;
+}
+
+.win-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 201, 7, 0.95);
+  color: #222;
+  font-weight: bold;
+  font-size: 1.4rem;
+  padding: 14px 22px;
+  border-radius: 14px;
+  display: none;
+  z-index: 4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(460px) rotate(360deg);
+    opacity: 0;
+  }
+}

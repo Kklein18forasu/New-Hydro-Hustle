@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydro Hustle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game-container">
+    <h1>Hydro Hustle</h1>
+    <p class="subtitle">Deliver Clean Water</p>
+
+    <div class="top-bar">
+      <div class="stat-box">Score: <span id="score">0</span></div>
+      <div class="stat-box">Time: <span id="time">30</span></div>
+      <div class="stat-box">Hits Left: <span id="hitsLeft">5</span></div>
+    </div>
+
+    <div class="water-wrapper">
+      <div class="water-label">Water Level</div>
+      <div class="water-bar-bg">
+        <div class="water-bar-fill" id="waterBar"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn">Start Game</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <div class="game-area" id="gameArea">
+  <div class="goal">Village Goal</div>
+  <div class="confetti-container" id="confettiContainer"></div>
+  <div class="win-banner" id="winBanner">You Win! 🎉</div>
+  <div class="item good" id="goodItem">💧</div>
+  <div class="item bad" id="badItem">🦠</div>
+</div>
+
+    <div class="message-area" id="messageArea">
+      Click Start to begin!
+    </div>
+
+    <div class="brand-note">
+      Inspired by charity: water branding using yellow and blue.
+    </div>
+  </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
