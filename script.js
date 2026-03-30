@@ -11,12 +11,28 @@ const scoreEl = document.getElementById("score");
     const confettiContainer = document.getElementById("confettiContainer");
     const winBanner = document.getElementById("winBanner");
 
+    // Difficulty buttons
+    const easyBtn = document.getElementById("easyBtn");
+    const normalBtn = document.getElementById("normalBtn");
+    const hardBtn = document.getElementById("hardBtn");
+
     let score = 0;
     let timeLeft = 30;
     let hitsLeft = 5;
     let gameRunning = false;
     let timerInterval = null;
     let spawnInterval = null;
+    let difficulty = "normal"; // Default difficulty
+
+    // Milestone messages
+    const milestones = {
+      50: "Great job!",
+      100: "Halfway there!",
+      150: "You're on fire!",
+      200: "Amazing progress!",
+      250: "Almost there!",
+      300: "Legendary score!"
+    };
 
     function randomPosition(item) {
       const areaWidth = gameArea.clientWidth;
@@ -105,9 +121,17 @@ function launchConfetti() {
       if (gameRunning) return;
 
       score = 0;
-      timeLeft = 30;
       hitsLeft = 5;
       gameRunning = true;
+
+      // Set time based on difficulty
+      if (difficulty === "easy") {
+        timeLeft = 40;
+      } else if (difficulty === "normal") {
+        timeLeft = 30;
+      } else if (difficulty === "hard") {
+        timeLeft = 20;
+      }
 
       updateDisplay();
       messageArea.textContent = "Collect clean water and avoid hazards!";
@@ -122,9 +146,17 @@ function launchConfetti() {
         }
       }, 1000);
 
+      // Set spawn speed based on difficulty
+      let spawnSpeed = 1200; // Normal
+      if (difficulty === "easy") {
+        spawnSpeed = 1500;
+      } else if (difficulty === "hard") {
+        spawnSpeed = 800;
+      }
+
       spawnInterval = setInterval(() => {
         showItems();
-      }, 1200);
+      }, spawnSpeed);
     }
 
     function resetGame() {
@@ -132,7 +164,14 @@ function launchConfetti() {
       clearInterval(spawnInterval);
 
       score = 0;
-      timeLeft = 30;
+      // Reset time based on difficulty
+      if (difficulty === "easy") {
+        timeLeft = 40;
+      } else if (difficulty === "normal") {
+        timeLeft = 30;
+      } else if (difficulty === "hard") {
+        timeLeft = 20;
+      }
       hitsLeft = 5;
       gameRunning = false;
 
@@ -147,7 +186,14 @@ function launchConfetti() {
       if (!gameRunning) return;
 
       score += 10;
+      goodItem.style.display = "none"; // Hide immediately
       messageArea.textContent = "Nice! You collected clean water.";
+
+      // Check for milestone
+      if (milestones[score]) {
+        messageArea.textContent = milestones[score];
+      }
+
       showItems();
       updateDisplay();
     });
@@ -157,6 +203,7 @@ function launchConfetti() {
 
       score -= 5;
       hitsLeft--;
+      badItem.style.display = "none"; // Hide immediately
 
       messageArea.textContent = "Careful! You hit a hazard and lost water.";
       updateDisplay();
@@ -171,6 +218,31 @@ function launchConfetti() {
 
     startBtn.addEventListener("click", startGame);
     resetBtn.addEventListener("click", resetGame);
+
+    // Difficulty button event listeners
+    easyBtn.addEventListener("click", () => {
+      setDifficulty("easy");
+    });
+    normalBtn.addEventListener("click", () => {
+      setDifficulty("normal");
+    });
+    hardBtn.addEventListener("click", () => {
+      setDifficulty("hard");
+    });
+
+    // Function to set difficulty
+    function setDifficulty(newDifficulty) {
+      difficulty = newDifficulty;
+      // Update button styles
+      document.querySelectorAll(".diff-btn").forEach(btn => btn.classList.remove("active"));
+      if (newDifficulty === "easy") easyBtn.classList.add("active");
+      else if (newDifficulty === "normal") normalBtn.classList.add("active");
+      else if (newDifficulty === "hard") hardBtn.classList.add("active");
+      // Reset game if not running
+      if (!gameRunning) {
+        resetGame();
+      }
+    }
 
   updateDisplay();
   hideItems();

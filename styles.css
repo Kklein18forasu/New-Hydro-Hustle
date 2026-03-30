@@ -2,13 +2,52 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Branded header styles - updated to include Jerrycan image and white background */
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: white;
+  color: #222;
+  border-radius: 12px;
+  border: 2px solid #ffe066;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 420px;
+  width: 100%;
+}
+
+.jerrycan-logo {
+  width: 50px;
+  height: auto;
+  margin-right: 15px;
+}
+
+.brand-text {
+  text-align: left;
+}
+
+.brand-header h2 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+  font-weight: 700;
+  color: #222;
+}
+
+.brand-header p {
+  font-size: 0.9rem;
+  color: #555;
+  font-weight: 400;
 }
 
 body {
   background: #f7f7f7;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
   min-height: 100vh;
   padding: 20px;
@@ -47,10 +86,11 @@ h1 {
 .stat-box {
   flex: 1;
   min-width: 110px;
-  background: #efefef;
+  background: #fff9e6; /* Light yellow instead of gray */
   padding: 12px;
   border-radius: 10px;
   font-weight: bold;
+  border: 1px solid #ffe066;
 }
 
 .water-wrapper {
@@ -67,9 +107,10 @@ h1 {
 .water-bar-bg {
   width: 100%;
   height: 20px;
-  background: #ddd;
+  background: #e6f3ff; /* Light blue instead of gray */
   border-radius: 10px;
   overflow: hidden;
+  border: 1px solid #b3d9ff;
 }
 
 .water-bar-fill {
@@ -81,8 +122,42 @@ h1 {
 
 .controls {
   display: flex;
+  flex-direction: column;
   gap: 10px;
   margin-bottom: 14px;
+}
+
+.difficulty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.difficulty label {
+  font-weight: bold;
+  color: #333;
+}
+
+.diff-btn {
+  padding: 8px 12px;
+  border: 2px solid #ffe066; /* Light yellow border */
+  background: #fff9e6; /* Light yellow background */
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #333;
+}
+
+.diff-btn.active {
+  background: #ffc907;
+  border-color: #ffc907;
+  color: #222;
+}
+
+.diff-btn:hover {
+  transform: scale(1.05);
 }
 
 button {
@@ -113,8 +188,8 @@ button:hover {
   position: relative;
   width: 100%;
   height: 420px;
-  background: #f2f2f2;
-  border: 2px solid #ddd;
+  background: #f9f9f9; /* Lighter background */
+  border: 2px solid #e6e6e6;
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 14px;
@@ -125,11 +200,12 @@ button:hover {
   top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  background: #e7e7e7;
+  background: #fff9e6; /* Light yellow */
   padding: 8px 16px;
   border-radius: 8px;
   font-weight: bold;
-  color: #444;
+  color: #333;
+  border: 1px solid #ffe066;
 }
 
 .item {
@@ -154,12 +230,13 @@ button:hover {
 }
 
 .message-area {
-  background: #efefef;
+  background: #e6f3ff; /* Light blue instead of gray */
   border-radius: 10px;
   padding: 14px;
   min-height: 54px;
   font-weight: bold;
   color: #333;
+  border: 1px solid #b3d9ff;
 }
 
 .brand-note {
@@ -221,4 +298,34 @@ button:hover {
     transform: translateY(460px) rotate(360deg);
     opacity: 0;
   }
+}
+
+/* Footer styles */
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #333;
+  background: #fff9e6; /* Light yellow background */
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ffe066;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.impact-message {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.footer-links a {
+  color: #2e9df7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
 }

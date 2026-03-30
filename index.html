@@ -5,8 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hydro Hustle</title>
   <link rel="stylesheet" href="styles.css" />
+  <!-- Import Google Font: Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- Branded header with Jerrycan image -->
+  <header class="brand-header">
+    <img src="Jerrycan.png" alt="Jerry Can" class="jerrycan-logo">
+    <div class="brand-text">
+      <h2>charity: water</h2>
+      <p>Every drop counts</p>
+    </div>
+  </header>
+
   <div class="game-container">
     <h1>Hydro Hustle</h1>
     <p class="subtitle">Deliver Clean Water</p>
@@ -25,14 +36,20 @@
     </div>
 
     <div class="controls">
+      <div class="difficulty">
+        <label>Difficulty:</label>
+        <button id="easyBtn" class="diff-btn active">Easy</button>
+        <button id="normalBtn" class="diff-btn">Normal</button>
+        <button id="hardBtn" class="diff-btn">Hard</button>
+      </div>
       <button id="startBtn">Start Game</button>
       <button id="resetBtn">Reset</button>
     </div>
 
     <div class="game-area" id="gameArea">
-  <div class="goal">Village Goal</div>
+  <div class="goal">Deliver Clean Water</div>
   <div class="confetti-container" id="confettiContainer"></div>
-  <div class="win-banner" id="winBanner">You Win! 🎉</div>
+  <div class="win-banner" id="winBanner">Clean Water Delivered! 🎉</div>
   <div class="item good" id="goodItem">💧</div>
   <div class="item bad" id="badItem">🦠</div>
 </div>
@@ -42,9 +59,20 @@
     </div>
 
     <div class="brand-note">
-      Inspired by charity: water branding using yellow and blue.
+      Every drop counts in the global fight for clean water access.
     </div>
   </div>
+
+  <!-- Improved footer -->
+  <footer class="footer">
+    <div class="impact-message">
+      <p>Your play helps raise awareness for charity: water's mission.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.charitywater.org/" target="_blank">Learn More</a> |
+      <a href="https://www.charitywater.org/donate" target="_blank">Support the Mission</a>
+    </div>
+  </footer>
 
     <script src="script.js"></script>
 </body>
